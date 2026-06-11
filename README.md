@@ -1,3 +1,5 @@
+![Godspeed](assets/logo.png)
+
 # Godspeed — Web Search & Scrape API for AI Agents | Self-Hosted Tavily / Exa Alternative
 
 The simplest way to let your AI agent surf the internet. Godspeed bundles **multi-provider web search, parallel content scraping, and streamed LLM answers** into one sub-1.5-second pipeline — ready to drop into LangChain, LlamaIndex, AutoGen, CrewAI, or any custom agent stack. Open-source, self-hosted, and built for production: a real alternative to **Tavily Search API, Exa Search API, and SerpAPI** with no per-query pricing and full control over your data.
