@@ -1,0 +1,13 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+graphify-out/
+.graphify/
+.DS_Store
+*.md
+!README.md
+Dockerfile
+.dockerignore
+.gitignore
+/tmp/

@@ -1,0 +1,2258 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "pipeline_search_scrape_llm",
+        "label": "Three-stage search\u2192scrape\u2192LLM pipeline",
+        "nodes": [
+          "web_search_agent_search_google_search",
+          "web_search_agent_scrape_scrape_many",
+          "web_search_agent_llm_answer_stream",
+          "web_search_agent_agent_ask"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "agent.py"
+      },
+      {
+        "id": "warm_start_strategy",
+        "label": "Warm-start strategy (executor + OpenAI client)",
+        "nodes": [
+          "web_search_agent_agent_warmup",
+          "web_search_agent_scrape_warmup",
+          "web_search_agent_llm_get_client",
+          "web_search_agent_server_startup"
+        ],
+        "relation": "form",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "agent.py"
+      },
+      {
+        "id": "sse_event_flow",
+        "label": "SSE event flow (server \u2192 ask_events \u2192 UI)",
+        "nodes": [
+          "web_search_agent_server_event_source",
+          "web_search_agent_agent_ask_events",
+          "web_search_agent_server_index_html",
+          "web_search_agent_concept_sse_event_protocol"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "server.py"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "server.py",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": "L1",
+      "id": "server_py",
+      "community": 2,
+      "norm_label": "server.py"
+    },
+    {
+      "label": "_startup()",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": "L23",
+      "id": "web_search_agent_server_startup",
+      "community": 2,
+      "norm_label": "_startup()"
+    },
+    {
+      "label": "ask()",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": "L30",
+      "id": "web_search_agent_server_ask",
+      "community": 2,
+      "norm_label": "ask()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": "L30",
+      "id": "server_py_str",
+      "community": 2,
+      "norm_label": "str"
+    },
+    {
+      "label": "StreamingResponse",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": "L30",
+      "id": "streamingresponse",
+      "community": 2,
+      "norm_label": "streamingresponse"
+    },
+    {
+      "label": "index()",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": "L195",
+      "id": "web_search_agent_server_index",
+      "community": 2,
+      "norm_label": "index()"
+    },
+    {
+      "label": "Tiny FastAPI server + single-page UI.    $ python server.py        \u2192  http://127",
+      "file_type": "rationale",
+      "source_file": "server.py",
+      "source_location": "L1",
+      "id": "web_search_agent_server_rationale_1",
+      "community": 2,
+      "norm_label": "tiny fastapi server + single-page ui.    $ python server.py        \u2192  http://127"
+    },
+    {
+      "label": "benchmark.py",
+      "file_type": "code",
+      "source_file": "benchmark.py",
+      "source_location": "L1",
+      "id": "benchmark_py",
+      "community": 1,
+      "norm_label": "benchmark.py"
+    },
+    {
+      "label": "bench()",
+      "file_type": "code",
+      "source_file": "benchmark.py",
+      "source_location": "L10",
+      "id": "web_search_agent_benchmark_bench",
+      "community": 1,
+      "norm_label": "bench()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "benchmark.py",
+      "source_location": "L10",
+      "id": "benchmark_py_str",
+      "community": 1,
+      "norm_label": "str"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "benchmark.py",
+      "source_location": "L10",
+      "id": "benchmark_py_int",
+      "community": 1,
+      "norm_label": "int"
+    },
+    {
+      "label": "Run the same query N times and report per-stage timings (cold vs warm).",
+      "file_type": "rationale",
+      "source_file": "benchmark.py",
+      "source_location": "L1",
+      "id": "web_search_agent_benchmark_rationale_1",
+      "community": 1,
+      "norm_label": "run the same query n times and report per-stage timings (cold vs warm)."
+    },
+    {
+      "label": "llm.py",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": "L1",
+      "id": "llm_py",
+      "community": 4,
+      "norm_label": "llm.py"
+    },
+    {
+      "label": "get_client()",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": "L12",
+      "id": "web_search_agent_llm_get_client",
+      "community": 4,
+      "norm_label": "get_client()"
+    },
+    {
+      "label": "AsyncOpenAI",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": "L12",
+      "id": "asyncopenai",
+      "community": 4,
+      "norm_label": "asyncopenai"
+    },
+    {
+      "label": "_build_user_message()",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": "L39",
+      "id": "web_search_agent_llm_build_user_message",
+      "community": 4,
+      "norm_label": "_build_user_message()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": "L39",
+      "id": "llm_py_str",
+      "community": 4,
+      "norm_label": "str"
+    },
+    {
+      "label": "answer_stream()",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": "L44",
+      "id": "web_search_agent_llm_answer_stream",
+      "community": 4,
+      "norm_label": "answer_stream()"
+    },
+    {
+      "label": "OpenAI client + streaming answer. Streaming gives us fast TTFT inside the 1.5s b",
+      "file_type": "rationale",
+      "source_file": "llm.py",
+      "source_location": "L1",
+      "id": "web_search_agent_llm_rationale_1",
+      "community": 4,
+      "norm_label": "openai client + streaming answer. streaming gives us fast ttft inside the 1.5s b"
+    },
+    {
+      "label": "Async generator yielding string chunks as the model streams.",
+      "file_type": "rationale",
+      "source_file": "llm.py",
+      "source_location": "L45",
+      "id": "web_search_agent_llm_rationale_45",
+      "community": 4,
+      "norm_label": "async generator yielding string chunks as the model streams."
+    },
+    {
+      "label": "agent.py",
+      "file_type": "code",
+      "source_file": "agent.py",
+      "source_location": "L1",
+      "id": "agent_py",
+      "community": 5,
+      "norm_label": "agent.py"
+    },
+    {
+      "label": "ask()",
+      "file_type": "code",
+      "source_file": "agent.py",
+      "source_location": "L28",
+      "id": "web_search_agent_agent_ask",
+      "community": 1,
+      "norm_label": "ask()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "agent.py",
+      "source_location": "L28",
+      "id": "agent_py_str",
+      "community": 2,
+      "norm_label": "str"
+    },
+    {
+      "label": "bool",
+      "file_type": "code",
+      "source_file": "agent.py",
+      "source_location": "L28",
+      "id": "bool",
+      "community": 1,
+      "norm_label": "bool"
+    },
+    {
+      "label": "ask_events()",
+      "file_type": "code",
+      "source_file": "agent.py",
+      "source_location": "L68",
+      "id": "web_search_agent_agent_ask_events",
+      "community": 2,
+      "norm_label": "ask_events()"
+    },
+    {
+      "label": "_warmup()",
+      "file_type": "code",
+      "source_file": "agent.py",
+      "source_location": "L110",
+      "id": "web_search_agent_agent_warmup",
+      "community": 5,
+      "norm_label": "_warmup()"
+    },
+    {
+      "label": "_main()",
+      "file_type": "code",
+      "source_file": "agent.py",
+      "source_location": "L117",
+      "id": "web_search_agent_agent_main",
+      "community": 5,
+      "norm_label": "_main()"
+    },
+    {
+      "label": "Web search agent \u2014 pipeline orchestrator.  Pipeline (target \u2264 1.5s end-to-end):",
+      "file_type": "rationale",
+      "source_file": "agent.py",
+      "source_location": "L1",
+      "id": "web_search_agent_agent_rationale_1",
+      "community": 5,
+      "norm_label": "web search agent \u2014 pipeline orchestrator.  pipeline (target \u2264 1.5s end-to-end):"
+    },
+    {
+      "label": "Run the full pipeline. Returns (final_answer, timings_ms).",
+      "file_type": "rationale",
+      "source_file": "agent.py",
+      "source_location": "L29",
+      "id": "web_search_agent_agent_rationale_29",
+      "community": 1,
+      "norm_label": "run the full pipeline. returns (final_answer, timings_ms)."
+    },
+    {
+      "label": "Same pipeline as ask() but yields structured events for an SSE/UI client.      E",
+      "file_type": "rationale",
+      "source_file": "agent.py",
+      "source_location": "L69",
+      "id": "web_search_agent_agent_rationale_69",
+      "community": 2,
+      "norm_label": "same pipeline as ask() but yields structured events for an sse/ui client.      e"
+    },
+    {
+      "label": "Pre-warm pools + TLS so the first query doesn't pay startup cost.",
+      "file_type": "rationale",
+      "source_file": "agent.py",
+      "source_location": "L111",
+      "id": "web_search_agent_agent_rationale_111",
+      "community": 5,
+      "norm_label": "pre-warm pools + tls so the first query doesn't pay startup cost."
+    },
+    {
+      "label": "search.py",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L1",
+      "id": "search_py",
+      "community": 0,
+      "norm_label": "search.py"
+    },
+    {
+      "label": "_unwrap_bing_redirect()",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L34",
+      "id": "web_search_agent_search_unwrap_bing_redirect",
+      "community": 0,
+      "norm_label": "_unwrap_bing_redirect()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L34",
+      "id": "search_py_str",
+      "community": 0,
+      "norm_label": "str"
+    },
+    {
+      "label": "_search_bing()",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L49",
+      "id": "web_search_agent_search_search_bing",
+      "community": 0,
+      "norm_label": "_search_bing()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L49",
+      "id": "search_py_int",
+      "community": 0,
+      "norm_label": "int"
+    },
+    {
+      "label": "_region_biased()",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L91",
+      "id": "web_search_agent_search_region_biased",
+      "community": 0,
+      "norm_label": "_region_biased()"
+    },
+    {
+      "label": "_search_ddgs()",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L104",
+      "id": "web_search_agent_search_search_ddgs",
+      "community": 0,
+      "norm_label": "_search_ddgs()"
+    },
+    {
+      "label": "_search_brave()",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L113",
+      "id": "web_search_agent_search_search_brave",
+      "community": 0,
+      "norm_label": "_search_brave()"
+    },
+    {
+      "label": "_search_serpapi()",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L127",
+      "id": "web_search_agent_search_search_serpapi",
+      "community": 0,
+      "norm_label": "_search_serpapi()"
+    },
+    {
+      "label": "google_search()",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": "L149",
+      "id": "web_search_agent_search_google_search",
+      "community": 0,
+      "norm_label": "google_search()"
+    },
+    {
+      "label": "Search \u2192 list of result URLs.  Pluggable provider \u2014 pick via config.SEARCH_PROVI",
+      "file_type": "rationale",
+      "source_file": "search.py",
+      "source_location": "L1",
+      "id": "web_search_agent_search_rationale_1",
+      "community": 0,
+      "norm_label": "search \u2192 list of result urls.  pluggable provider \u2014 pick via config.search_provi"
+    },
+    {
+      "label": "Bing wraps result URLs as bing.com/ck/a?...&u=a1<base64-url>. Decode it.",
+      "file_type": "rationale",
+      "source_file": "search.py",
+      "source_location": "L35",
+      "id": "web_search_agent_search_rationale_35",
+      "community": 0,
+      "norm_label": "bing wraps result urls as bing.com/ck/a?...&u=a1<base64-url>. decode it."
+    },
+    {
+      "label": "Append the country name if SEARCH_REGION is set and not already in the query.",
+      "file_type": "rationale",
+      "source_file": "search.py",
+      "source_location": "L92",
+      "id": "web_search_agent_search_rationale_92",
+      "community": 0,
+      "norm_label": "append the country name if search_region is set and not already in the query."
+    },
+    {
+      "label": "Run the configured search provider off the event loop.",
+      "file_type": "rationale",
+      "source_file": "search.py",
+      "source_location": "L150",
+      "id": "web_search_agent_search_rationale_150",
+      "community": 0,
+      "norm_label": "run the configured search provider off the event loop."
+    },
+    {
+      "label": "scrape.py",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": "L1",
+      "id": "scrape_py",
+      "community": 3,
+      "norm_label": "scrape.py"
+    },
+    {
+      "label": "_build_executor()",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": "L32",
+      "id": "web_search_agent_scrape_build_executor",
+      "community": 3,
+      "norm_label": "_build_executor()"
+    },
+    {
+      "label": "Executor",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": "L32",
+      "id": "executor",
+      "community": 3,
+      "norm_label": "executor"
+    },
+    {
+      "label": "warmup()",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": "L41",
+      "id": "web_search_agent_scrape_warmup",
+      "community": 5,
+      "norm_label": "warmup()"
+    },
+    {
+      "label": "_scrape_one()",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": "L55",
+      "id": "web_search_agent_scrape_scrape_one",
+      "community": 3,
+      "norm_label": "_scrape_one()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": "L55",
+      "id": "scrape_py_str",
+      "community": 3,
+      "norm_label": "str"
+    },
+    {
+      "label": "scrape_many()",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": "L111",
+      "id": "web_search_agent_scrape_scrape_many",
+      "community": 3,
+      "norm_label": "scrape_many()"
+    },
+    {
+      "label": "Parallel scraping with Scrapling, capped by a deadline.  Why threads (not proces",
+      "file_type": "rationale",
+      "source_file": "scrape.py",
+      "source_location": "L1",
+      "id": "web_search_agent_scrape_rationale_1",
+      "community": 3,
+      "norm_label": "parallel scraping with scrapling, capped by a deadline.  why threads (not proces"
+    },
+    {
+      "label": "Touch every worker so first real query doesn't pay startup cost.",
+      "file_type": "rationale",
+      "source_file": "scrape.py",
+      "source_location": "L42",
+      "id": "web_search_agent_scrape_rationale_42",
+      "community": 5,
+      "norm_label": "touch every worker so first real query doesn't pay startup cost."
+    },
+    {
+      "label": "Fan out scrapes; return whatever finishes inside SCRAPE_DEADLINE_S.",
+      "file_type": "rationale",
+      "source_file": "scrape.py",
+      "source_location": "L112",
+      "id": "web_search_agent_scrape_rationale_112",
+      "community": 3,
+      "norm_label": "fan out scrapes; return whatever finishes inside scrape_deadline_s."
+    },
+    {
+      "label": "FastAPI app instance",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_server_app",
+      "community": 6,
+      "norm_label": "fastapi app instance"
+    },
+    {
+      "label": "event_source (SSE async generator)",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_server_event_source",
+      "community": 2,
+      "norm_label": "event_source (sse async generator)"
+    },
+    {
+      "label": "INDEX_HTML inline single-page UI",
+      "file_type": "code",
+      "source_file": "server.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_server_index_html",
+      "community": 2,
+      "norm_label": "index_html inline single-page ui"
+    },
+    {
+      "label": "_client (cached AsyncOpenAI singleton)",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_llm_client",
+      "community": 4,
+      "norm_label": "_client (cached asyncopenai singleton)"
+    },
+    {
+      "label": "SYSTEM_PROMPT (factual extraction rules)",
+      "file_type": "code",
+      "source_file": "llm.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_llm_system_prompt",
+      "community": 4,
+      "norm_label": "system_prompt (factual extraction rules)"
+    },
+    {
+      "label": "_PROVIDERS (provider registry dict)",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_search_providers",
+      "community": 0,
+      "norm_label": "_providers (provider registry dict)"
+    },
+    {
+      "label": "_COUNTRY_NAME (ISO to country map)",
+      "file_type": "code",
+      "source_file": "search.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_search_country_name",
+      "community": 0,
+      "norm_label": "_country_name (iso to country map)"
+    },
+    {
+      "label": "_EXECUTOR (shared scraping executor)",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_scrape_executor",
+      "community": 3,
+      "norm_label": "_executor (shared scraping executor)"
+    },
+    {
+      "label": "_NOISE_SCOPES (nav/header/footer tags)",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_scrape_noise_scopes",
+      "community": 3,
+      "norm_label": "_noise_scopes (nav/header/footer tags)"
+    },
+    {
+      "label": "_CONTENT_CSS (content tag selector)",
+      "file_type": "code",
+      "source_file": "scrape.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_scrape_content_css",
+      "community": 3,
+      "norm_label": "_content_css (content tag selector)"
+    },
+    {
+      "label": "Web Search Agent README",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_readme",
+      "community": 1,
+      "norm_label": "web search agent readme"
+    },
+    {
+      "label": "requirements.txt (pinned deps)",
+      "file_type": "document",
+      "source_file": "requirements.txt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_requirements",
+      "community": 6,
+      "norm_label": "requirements.txt (pinned deps)"
+    },
+    {
+      "label": "1.5s end-to-end latency budget",
+      "file_type": "rationale",
+      "source_file": "agent.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_latency_budget",
+      "community": 1,
+      "norm_label": "1.5s end-to-end latency budget"
+    },
+    {
+      "label": "Hard scrape deadline pattern",
+      "file_type": "rationale",
+      "source_file": "scrape.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_scrape_deadline",
+      "community": 1,
+      "norm_label": "hard scrape deadline pattern"
+    },
+    {
+      "label": "Streaming LLM for fast TTFT",
+      "file_type": "rationale",
+      "source_file": "llm.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_streaming_ttft",
+      "community": 1,
+      "norm_label": "streaming llm for fast ttft"
+    },
+    {
+      "label": "ThreadPool over ProcessPool for I/O",
+      "file_type": "rationale",
+      "source_file": "scrape.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_threads_over_processes",
+      "community": 1,
+      "norm_label": "threadpool over processpool for i/o"
+    },
+    {
+      "label": "Pluggable search provider registry",
+      "file_type": "concept",
+      "source_file": "search.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_pluggable_provider",
+      "community": 1,
+      "norm_label": "pluggable search provider registry"
+    },
+    {
+      "label": "Pre-warmed pools and TLS",
+      "file_type": "rationale",
+      "source_file": "agent.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_warm_pools",
+      "community": 5,
+      "norm_label": "pre-warmed pools and tls"
+    },
+    {
+      "label": "SSE event protocol (urls/scraped/ttft/token/done)",
+      "file_type": "concept",
+      "source_file": "agent.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_sse_event_protocol",
+      "community": 2,
+      "norm_label": "sse event protocol (urls/scraped/ttft/token/done)"
+    },
+    {
+      "label": "Snippet tuple list (url, text)",
+      "file_type": "concept",
+      "source_file": "scrape.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_snippets_shape",
+      "community": 4,
+      "norm_label": "snippet tuple list (url, text)"
+    },
+    {
+      "label": "Per-stage timings dict",
+      "file_type": "concept",
+      "source_file": "agent.py",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "web_search_agent_concept_timings_dict",
+      "community": 1,
+      "norm_label": "per-stage timings dict"
+    }
+  ],
+  "links": [
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "server_py",
+      "target": "web_search_agent_agent_ask_events",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "server_py",
+      "target": "web_search_agent_agent_warmup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "server_py",
+      "target": "web_search_agent_server_ask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L195",
+      "weight": 1.0,
+      "source": "server_py",
+      "target": "web_search_agent_server_index",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "server_py",
+      "target": "web_search_agent_server_startup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "web_search_agent_server_rationale_1",
+      "target": "server_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "server.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_server_startup",
+      "target": "web_search_agent_agent_warmup"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "web_search_agent_server_ask",
+      "target": "server_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "web_search_agent_server_ask",
+      "target": "streamingresponse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "server.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_server_ask",
+      "target": "web_search_agent_server_event_source"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "server.py",
+      "source_location": "L195",
+      "weight": 1.0,
+      "source": "web_search_agent_server_index",
+      "target": "server_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "server.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_server_index",
+      "target": "web_search_agent_server_index_html"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "benchmark_py",
+      "target": "web_search_agent_agent_ask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "benchmark_py",
+      "target": "web_search_agent_agent_warmup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "benchmark_py",
+      "target": "web_search_agent_benchmark_bench",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "web_search_agent_benchmark_rationale_1",
+      "target": "benchmark_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "web_search_agent_benchmark_bench",
+      "target": "benchmark_py_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "web_search_agent_benchmark_bench",
+      "target": "benchmark_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_benchmark_bench",
+      "target": "web_search_agent_agent_ask"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "benchmark.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_benchmark_bench",
+      "target": "web_search_agent_agent_warmup"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "benchmark.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_benchmark_bench",
+      "target": "web_search_agent_concept_timings_dict"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_readme",
+      "target": "web_search_agent_benchmark_bench"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "llm_py",
+      "target": "web_search_agent_llm_answer_stream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "llm_py",
+      "target": "web_search_agent_llm_build_user_message",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "llm_py",
+      "target": "web_search_agent_llm_get_client",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "web_search_agent_llm_rationale_1",
+      "target": "llm_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_llm_get_client",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_warmup",
+      "target": "web_search_agent_llm_get_client"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_llm_answer_stream",
+      "target": "web_search_agent_llm_get_client"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "web_search_agent_llm_get_client",
+      "target": "asyncopenai",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "llm.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_llm_get_client",
+      "target": "web_search_agent_llm_client"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_llm_answer_stream",
+      "target": "web_search_agent_llm_build_user_message"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "web_search_agent_llm_build_user_message",
+      "target": "llm_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "llm.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_llm_build_user_message",
+      "target": "web_search_agent_concept_snippets_shape"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "web_search_agent_llm_answer_stream",
+      "target": "llm_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_llm_answer_stream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "web_search_agent_llm_answer_stream"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_ask_events",
+      "target": "web_search_agent_llm_answer_stream"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "llm.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_llm_answer_stream",
+      "target": "web_search_agent_concept_streaming_ttft"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "llm.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_llm_answer_stream",
+      "target": "web_search_agent_llm_system_prompt"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "llm.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "web_search_agent_llm_rationale_45",
+      "target": "web_search_agent_llm_answer_stream",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_agent_ask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_agent_ask_events",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L117",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_agent_main",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L110",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_agent_warmup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_scrape_scrape_many",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_scrape_warmup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "agent_py",
+      "target": "web_search_agent_search_google_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "web_search_agent_agent_rationale_1",
+      "target": "agent_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "agent_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "bool",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "web_search_agent_agent_ask_events"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "web_search_agent_concept_latency_budget"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "web_search_agent_concept_timings_dict"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "web_search_agent_scrape_scrape_many"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_ask",
+      "target": "web_search_agent_search_google_search"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_main",
+      "target": "web_search_agent_agent_ask"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "source": "web_search_agent_agent_rationale_29",
+      "target": "web_search_agent_agent_ask",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_readme",
+      "target": "web_search_agent_agent_ask"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "web_search_agent_agent_ask_events",
+      "target": "agent_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_agent_ask_events",
+      "target": "web_search_agent_concept_sse_event_protocol"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_ask_events",
+      "target": "web_search_agent_scrape_scrape_many"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_ask_events",
+      "target": "web_search_agent_search_google_search"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "web_search_agent_agent_rationale_69",
+      "target": "web_search_agent_agent_ask_events",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "server.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_server_event_source",
+      "target": "web_search_agent_agent_ask_events"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_main",
+      "target": "web_search_agent_agent_warmup"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "web_search_agent_agent_rationale_111",
+      "target": "web_search_agent_agent_warmup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_agent_warmup",
+      "target": "web_search_agent_concept_warm_pools"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_agent_warmup",
+      "target": "web_search_agent_scrape_warmup"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "source": "search_py",
+      "target": "web_search_agent_search_google_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "search_py",
+      "target": "web_search_agent_search_region_biased",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "search_py",
+      "target": "web_search_agent_search_search_bing",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "search_py",
+      "target": "web_search_agent_search_search_brave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "search_py",
+      "target": "web_search_agent_search_search_ddgs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "source": "search_py",
+      "target": "web_search_agent_search_search_serpapi",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "search_py",
+      "target": "web_search_agent_search_unwrap_bing_redirect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "web_search_agent_search_rationale_1",
+      "target": "search_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "web_search_agent_search_rationale_35",
+      "target": "web_search_agent_search_unwrap_bing_redirect",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_search_search_bing",
+      "target": "web_search_agent_search_unwrap_bing_redirect"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "web_search_agent_search_unwrap_bing_redirect",
+      "target": "search_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "source": "web_search_agent_search_google_search",
+      "target": "search_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "web_search_agent_search_region_biased",
+      "target": "search_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_bing",
+      "target": "search_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_brave",
+      "target": "search_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_ddgs",
+      "target": "search_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_serpapi",
+      "target": "search_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_providers",
+      "target": "web_search_agent_search_search_bing"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_bing",
+      "target": "search_py_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_bing",
+      "target": "web_search_agent_scrape_scrape_one"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L149",
+      "weight": 1.0,
+      "source": "web_search_agent_search_google_search",
+      "target": "search_py_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L113",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_brave",
+      "target": "search_py_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L104",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_ddgs",
+      "target": "search_py_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L127",
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_serpapi",
+      "target": "search_py_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L92",
+      "weight": 1.0,
+      "source": "web_search_agent_search_rationale_92",
+      "target": "web_search_agent_search_region_biased",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_region_biased",
+      "target": "web_search_agent_search_country_name"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "web_search_agent_search_search_ddgs",
+      "target": "web_search_agent_search_region_biased"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_providers",
+      "target": "web_search_agent_search_search_ddgs"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_providers",
+      "target": "web_search_agent_search_search_brave"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_search_brave",
+      "target": "web_search_agent_search_search_serpapi"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_providers",
+      "target": "web_search_agent_search_search_serpapi"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_google_search",
+      "target": "web_search_agent_concept_pluggable_provider"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "search.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_search_google_search",
+      "target": "web_search_agent_search_providers"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "search.py",
+      "source_location": "L150",
+      "weight": 1.0,
+      "source": "web_search_agent_search_rationale_150",
+      "target": "web_search_agent_search_google_search",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "scrape_py",
+      "target": "web_search_agent_scrape_build_executor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "scrape_py",
+      "target": "web_search_agent_scrape_scrape_many",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "scrape_py",
+      "target": "web_search_agent_scrape_scrape_one",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "scrape_py",
+      "target": "web_search_agent_scrape_warmup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_rationale_1",
+      "target": "scrape_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_build_executor",
+      "target": "executor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_build_executor",
+      "target": "web_search_agent_concept_threads_over_processes"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_build_executor",
+      "target": "web_search_agent_scrape_executor"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_rationale_42",
+      "target": "web_search_agent_scrape_warmup",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_warmup",
+      "target": "web_search_agent_concept_warm_pools"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_warmup",
+      "target": "web_search_agent_scrape_executor"
+    },
+    {
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_many",
+      "target": "web_search_agent_scrape_scrape_one"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_one",
+      "target": "scrape_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_one",
+      "target": "web_search_agent_scrape_content_css"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_one",
+      "target": "web_search_agent_scrape_noise_scopes"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_many",
+      "target": "scrape_py_str",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "scrape.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_rationale_112",
+      "target": "web_search_agent_scrape_scrape_many",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_many",
+      "target": "web_search_agent_concept_scrape_deadline"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_many",
+      "target": "web_search_agent_concept_snippets_shape"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_scrape_scrape_many",
+      "target": "web_search_agent_scrape_executor"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "requirements.txt",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_requirements",
+      "target": "web_search_agent_server_app"
+    },
+    {
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "server.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_server_index_html",
+      "target": "web_search_agent_concept_sse_event_protocol"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_readme",
+      "target": "web_search_agent_concept_latency_budget"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_readme",
+      "target": "web_search_agent_concept_pluggable_provider"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_readme",
+      "target": "web_search_agent_concept_scrape_deadline"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_readme",
+      "target": "web_search_agent_concept_streaming_ttft"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_readme",
+      "target": "web_search_agent_concept_threads_over_processes"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_concept_scrape_deadline",
+      "target": "web_search_agent_concept_latency_budget"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "llm.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_concept_streaming_ttft",
+      "target": "web_search_agent_concept_latency_budget"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "scrape.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_concept_threads_over_processes",
+      "target": "web_search_agent_concept_latency_budget"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "agent.py",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "web_search_agent_concept_warm_pools",
+      "target": "web_search_agent_concept_latency_budget"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "pipeline_search_scrape_llm",
+      "label": "Three-stage search\u2192scrape\u2192LLM pipeline",
+      "nodes": [
+        "web_search_agent_search_google_search",
+        "web_search_agent_scrape_scrape_many",
+        "web_search_agent_llm_answer_stream",
+        "web_search_agent_agent_ask"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "agent.py"
+    },
+    {
+      "id": "warm_start_strategy",
+      "label": "Warm-start strategy (executor + OpenAI client)",
+      "nodes": [
+        "web_search_agent_agent_warmup",
+        "web_search_agent_scrape_warmup",
+        "web_search_agent_llm_get_client",
+        "web_search_agent_server_startup"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "agent.py"
+    },
+    {
+      "id": "sse_event_flow",
+      "label": "SSE event flow (server \u2192 ask_events \u2192 UI)",
+      "nodes": [
+        "web_search_agent_server_event_source",
+        "web_search_agent_agent_ask_events",
+        "web_search_agent_server_index_html",
+        "web_search_agent_concept_sse_event_protocol"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "server.py"
+    }
+  ]
+}
