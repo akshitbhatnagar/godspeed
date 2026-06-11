@@ -14,7 +14,7 @@ container without trouble.
 import asyncio
 import random
 import re
-from urllib.parse import quote_plus, unquote
+from urllib.parse import quote_plus, unquote, urlsplit
 
 from scrapling.fetchers import Fetcher
 
@@ -64,6 +64,11 @@ def _search_ddgs(query: str, n: int) -> list[str]:
 _YAHOO_RU_RE = re.compile(r"/RU=([^/]+)/")
 
 
+# Cap per-host results so widget link clusters (e.g. NSE quick-links on stock
+# queries) can't crowd out organic results from other domains.
+_YAHOO_PER_HOST_CAP = 2
+
+
 def _search_yahoo(query: str, n: int) -> list[str]:
     # Country subdomains (in.search.yahoo.com, uk.search.yahoo.com) are slow /
     # often unreachable. Use global host + query-text region bias instead.
@@ -75,19 +80,25 @@ def _search_yahoo(query: str, n: int) -> list[str]:
     )
     urls: list[str] = []
     seen: set[str] = set()
+    per_host: dict[str, int] = {}
     for a in r.css('a[href*="r.search.yahoo.com"]'):
         m = _YAHOO_RU_RE.search(a.attrib.get("href", ""))
         if not m:
             continue
         real = unquote(m.group(1))
-        if (real.startswith("http")
+        if not (real.startswith("http")
                 and "bing.com/aclick" not in real     # paid ad redirect
                 and "yahoo.com" not in real            # internal Yahoo links
                 and real not in seen):
-            seen.add(real)
-            urls.append(real)
-            if len(urls) >= n:
-                break
+            continue
+        host = urlsplit(real).netloc.lower().removeprefix("www.")
+        if per_host.get(host, 0) >= _YAHOO_PER_HOST_CAP:
+            continue
+        seen.add(real)
+        per_host[host] = per_host.get(host, 0) + 1
+        urls.append(real)
+        if len(urls) >= n:
+            break
     return urls
 
 
