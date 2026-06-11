@@ -122,8 +122,8 @@ def _search_random(query: str, n: int) -> tuple[str, list[str]]:
     return chosen, urls
 
 
-async def google_search(query: str, num_results: int = NUM_RESULTS) -> tuple[str, list[str]]:
-    """Dispatcher kept named `google_search` for backward compat with agent.py.
+async def web_search(query: str, num_results: int = NUM_RESULTS) -> tuple[str, list[str]]:
+    """Dispatcher across the configured providers.
 
     Returns (provider_label, urls).
     """

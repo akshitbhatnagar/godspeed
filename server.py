@@ -142,7 +142,7 @@ const timings = document.getElementById('timings');
 
 // Engine → emoji map. Falls back to 🔎 for unknown.
 const ENGINE_ICON = {
-  google: '🅖', bing: '🅑', ddgs: '🦆', brave: '🦁', serp: '🔍',
+  bing: '🅑', ddgs: '🦆', brave: '🦁', serp: '🔍', yahoo: '🅨',
 };
 function engineIcon(name) {
   const base = (name || '').split(' ')[0].toLowerCase();

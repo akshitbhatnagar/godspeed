@@ -3,7 +3,7 @@ Web search agent — pipeline orchestrator.
 
 Pipeline (target ≤ 1.5s end-to-end):
   ┌────────────┐   ┌──────────────────┐   ┌────────────────┐
-  │ Google     │ → │ Parallel scrape  │ → │ GPT-4o-mini    │
+  │ Web        │ → │ Parallel scrape  │ → │ GPT-4o-mini    │
   │ search     │   │ (deadline=0.8s)  │   │ streaming      │
   └────────────┘   └──────────────────┘   └────────────────┘
     ~300–500ms        ~500–800ms             TTFT ~300–500ms
@@ -19,7 +19,7 @@ import sys
 import time
 from typing import AsyncIterator
 
-from search import google_search
+from search import web_search
 from scrape import scrape_many, warmup as warmup_scrape
 from llm import answer_stream, get_client
 from config import NUM_RESULTS
@@ -30,7 +30,7 @@ async def ask(query: str, *, stream_to_stdout: bool = True) -> tuple[str, dict]:
     t0 = time.perf_counter()
 
     # 1. Search
-    provider, urls = await google_search(query, num_results=NUM_RESULTS)
+    provider, urls = await web_search(query, num_results=NUM_RESULTS)
     t_search = time.perf_counter()
 
     # 2. Scrape (deadline-bounded fan-out)
@@ -78,7 +78,7 @@ async def ask_events(query: str) -> AsyncIterator[dict]:
     """
     t0 = time.perf_counter()
 
-    provider, urls = await google_search(query, num_results=NUM_RESULTS)
+    provider, urls = await web_search(query, num_results=NUM_RESULTS)
     t_search = time.perf_counter()
     yield {"type": "urls", "urls": urls,
            "provider": provider,

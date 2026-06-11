@@ -5,3 +5,5 @@ venv/
 .env
 # config.py contains the live API key — never commit it
 config.py
+graphify-out/
+*.log
